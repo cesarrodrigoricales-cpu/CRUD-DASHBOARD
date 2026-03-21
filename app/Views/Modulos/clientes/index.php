@@ -50,9 +50,9 @@
     //detectar los botones Eliminacion
     if(event.target.classList.contains('btn-eliminar')){
      const idcliente = event.target.getAttribute('data-idcliente')
-     const nombres = event.target.getAttribute('data-nombres')
+     const nombres = event.target.getAttribute('data-nombre')
      
-      if(!confirm("¿Desea elminar el registro de" + nombres + "?")) return;
+      if(!confirm("¿Desea elminar el registro de " + nombres + "?")) return;
       
 
       //procedere a eliminar

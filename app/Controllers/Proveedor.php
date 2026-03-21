@@ -6,26 +6,19 @@ use App\Models\ProveedorModel;
 
 class Proveedor extends BaseController
 {
-
-  /**
-   * Retorna la vista con los datos de proveedores
-   */
   public function index(): string
   {
-    $proveedor = new ProveedorModel();
+    $model = new ProveedorModel();
 
     $data = [
       'header'      => view('Partials/header'),
-      'proveedores' => $proveedor->findAll(),
+      'proveedores' => $model->findAll(),
       'footer'      => view('Partials/footer'),
     ];
 
     return view("Modulos/proveedores/index", $data);
   }
    
-  /**
-   * Retorna la vista de registro
-   */
   public function create(): string
   {
     $data = [
@@ -36,39 +29,55 @@ class Proveedor extends BaseController
     return view('Modulos/proveedores/registrar', $data);
   }
 
-  /**
-   * Almacena los datos en la tabla proveedores
-   */
   public function registrarProveedor()
   {
-    $proveedor = new ProveedorModel();
+    $model = new ProveedorModel();
 
-    $razonsocial   = $this->request->getPost('razonsocial');
-    $direccion     = $this->request->getPost('direccion');
-    $ruc           = $this->request->getPost('ruc');
-    $telefono      = $this->request->getPost('telefono');
-    $representante = $this->request->getPost('representante');
-
-    $proveedor->insert([
-      'razonsocial'   => $razonsocial,
-      'direccion'     => $direccion,
-      'ruc'           => $ruc,
-      'telefono'      => $telefono,
-      'representante' => $representante
+    $model->insert([
+      'razonsocial'   => $this->request->getPost('razonsocial'),
+      'direccion'     => $this->request->getPost('direccion'),
+      'ruc'           => $this->request->getPost('ruc'),
+      'telefono'      => $this->request->getPost('telefono'),
+      'representante' => $this->request->getPost('representante')
     ]);
 
-    return redirect()->to('/proveedor');
+    return redirect()->to('/proveedores');
   }
 
-  /**
-   * Elimina un proveedor
-   */
-  public function eliminar(int $id = null)
+  public function eliminar($id)
+  { 
+    $model = new ProveedorModel();
+    $model->delete($id);
+
+    return redirect()->to('/proveedores');
+  }
+
+  public function editar($id)
   {
-    $proveedor = new ProveedorModel();
-    $proveedor->delete($id);
+    $model = new ProveedorModel();
 
-    return redirect()->to('/proveedor');
+    $data = [
+      'header'     => view('Partials/header'),
+      'proveedor'  => $model->find($id),
+      'footer'     => view('Partials/footer'),
+    ];
+
+    return view('Modulos/proveedores/actualizar', $data);
   }
 
+  public function actualizar()
+  {
+    $model = new ProveedorModel();
+    $id = $this->request->getPost('id');
+
+    $model->update($id, [
+      'razonsocial'   => $this->request->getPost('razonsocial'),
+      'direccion'     => $this->request->getPost('direccion'),
+      'ruc'           => $this->request->getPost('ruc'),
+      'telefono'      => $this->request->getPost('telefono'),
+      'representante' => $this->request->getPost('representante'),
+    ]);
+
+    return redirect()->to('/proveedores');
+  }
 }

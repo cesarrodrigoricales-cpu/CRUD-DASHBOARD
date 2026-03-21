@@ -3,7 +3,7 @@
  <div class="col-md-12">
   <h5>Registro de nuevos proveedores</h5>
 
-  <form action="<?= base_url('/proveedores/guardar') ?>" method="post" id="form-proveedores" autocomplete="off">
+  <form action="<?= base_url('/proveedor/guardar') ?>" method="post" id="form-proveedores" autocomplete="off">
 
    <div class="form_group">
     <label for="razonsocial">Razón Social</label>

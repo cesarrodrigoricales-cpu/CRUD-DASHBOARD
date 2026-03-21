@@ -32,11 +32,16 @@ $routes->get('/clientes/editar/(:num)','Cliente::editar/$1');
 $routes->post('/clientes/actualizar','Cliente::actualizar');
 
 
-// nuevas rutas para neavegar desde DASHBOARD ( PROVEEDOR )
+// PROVEEDOR CRUD
 $routes->get('/proveedores','Proveedor::index');
-$routes->get('/proveedor/registrar', 'Proveedor::create'); // formulario
-$routes->post('/proveedor/guardar', 'Proveedor::registrarProveedor'); // guardar
-$routes->get('/proveedor/eliminar/(:num)', 'Proveedor::eliminar/$1'); // eliminar
+
+$routes->get('/proveedor/registrar','Proveedor::create');
+$routes->post('/proveedor/guardar','Proveedor::registrarProveedor');
+
+$routes->get('/proveedor/eliminar/(:num)','Proveedor::eliminar/$1');
+
+$routes->get('/proveedor/editar/(:num)','Proveedor::editar/$1');
+$routes->post('/proveedor/actualizar','Proveedor::actualizar');
 
 
 $routes->get('/productos','Producto::index');
