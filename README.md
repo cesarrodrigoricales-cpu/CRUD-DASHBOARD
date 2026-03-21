@@ -1,64 +1,81 @@
-# ==============================
-# 🚀 CODEIGNITER 4 - CRUD APP
-# ==============================
+# 🚀 Sistema CRUD - CodeIgniter 4
 
-# ---------- REQUISITOS ----------
-# PHP + extensiones:
-# intl | gmp | zip
+Aplicación web desarrollada con **CodeIgniter 4** para la gestión de **clientes y proveedores**, implementando operaciones CRUD.
 
-# ---------- CREAR PROYECTO ----------
+---
+
+## 🧩 Tecnologías
+
+- ⚙️ PHP
+- 🚀 CodeIgniter 4
+- 🗄️ MySQL
+- 🎨 Bootstrap
+- 🔧 Composer
+- 🌐 Git & GitHub
+
+---
+
+## ⚡ Instalación
+
+
 composer create-project codeigniter4/appstarter ci4_app
 cd ci4_app
 code .
+🗄️ Configuración de Base de Datos
 
-# ---------- CONFIGURAR BD ----------
-# Editar archivo .env:
-# database.default.hostname = localhost
-# database.default.database = nombre_bd
-# database.default.username = root
-# database.default.password =
-# database.default.DBDriver = MySQLi
+Editar el archivo .env:
 
-# ---------- EJECUTAR ----------
+database.default.hostname = localhost
+database.default.database = nombre_bd
+database.default.username = root
+database.default.password =
+database.default.DBDriver = MySQLi
+▶️ Ejecutar el proyecto
 php spark serve
-# URL: http://localhost:8080
 
-# ---------- MIGRACIONES ----------
-php spark make:migration CreateClientes
+Abrir en el navegador:
+
+http://localhost:8080
+🔄 Migraciones
+php spark make:migration CreateTable
 php spark migrate
 
-# rollback (opcional)
-php spark migrate:rollback
+Revertir:
 
-# ---------- SEEDERS ----------
+php spark migrate:rollback
+🌱 Seeders
 php spark make:seeder ClientesSeeder
 php spark db:seed ClientesSeeder
-
-# ---------- GIT ----------
+🔧 Git / GitHub
 git init
 git add .
-git commit -m "init project"
+git commit -m "Primer commit"
 
 git branch -M main
-git remote add origin https://github.com/usuario/repo.git
+git remote add origin https://github.com/usuario/repositorio.git
 git push -u origin main
+📥 Clonar proyecto
+git clone https://github.com/usuario/repositorio.git
+cd repositorio
 
-# ---------- CLONAR ----------
-git clone https://github.com/usuario/repo.git
-cd repo
 composer install
 php spark serve
+📁 Estructura
+app/
+├── Controllers/
+├── Models/
+├── Views/
+│   └── Modulos/
+│       ├── clientes/
+│       └── proveedores/
+✨ Funcionalidades
+✔ Gestión de clientes
+✔ Gestión de proveedores
+✔ Crear, listar, editar y eliminar registros
 
-# ---------- ESTRUCTURA ----------
-# app/
-# ├── Controllers/
-# ├── Models/
-# ├── Views/
+## 💡 Notas
+<?= $variable ?> → Renderiza datos directamente
+<?php ?> → Permite lógica en PHP
 
-# ---------- NOTAS ----------
-# <?= $var ?>  -> imprime datos
-# <?php ?>     -> lógica PHP
-
-# ==============================
-# ✅ FIN
-# ==============================
+👨‍💻 Autor
+Cesar Rodrigo
