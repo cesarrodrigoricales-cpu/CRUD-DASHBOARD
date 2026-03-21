@@ -34,14 +34,17 @@ $routes->post('/clientes/actualizar','Cliente::actualizar');
 
 // PROVEEDOR CRUD
 $routes->get('/proveedores','Proveedor::index');
-
 $routes->get('/proveedor/registrar','Proveedor::create');
 $routes->post('/proveedor/guardar','Proveedor::registrarProveedor');
-
 $routes->get('/proveedor/eliminar/(:num)','Proveedor::eliminar/$1');
-
 $routes->get('/proveedor/editar/(:num)','Proveedor::editar/$1');
 $routes->post('/proveedor/actualizar','Proveedor::actualizar');
 
 
-$routes->get('/productos','Producto::index');
+// PRODUCTO CRUD
+$routes->get('/productos',                  'Producto::index');
+$routes->get('/productos/registrar',         'Producto::create');
+$routes->post('/productos/guardar',          'Producto::registrarProducto');
+$routes->get('/productos/eliminar/(:num)',   'Producto::eliminar/$1');
+$routes->get('/productos/editar/(:num)',     'Producto::editar/$1');
+$routes->post('/productos/actualizar',       'Producto::actualizar');
