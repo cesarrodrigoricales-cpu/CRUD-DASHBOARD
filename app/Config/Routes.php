@@ -30,8 +30,19 @@ $routes->get('/clientes/eliminar/(:num)', 'Cliente::eliminar/$1');
 $routes->get('/clientes/buscar/(:num)', 'Cliente::buscar/$1'); //Antes de actualizar, tenemos que buscar
 $routes->post('/clientes/actualizar', 'Cliente::actualizar'); //Después de buscar, actualizamos los datos
 
+// PROVEEDOR CRUD
 $routes->get('/proveedores','Proveedor::index');
-$routes->get('/productos','Producto::index');
+$routes->get('/proveedor/registrar','Proveedor::create');
+$routes->post('/proveedor/guardar','Proveedor::registrarProveedor');
+$routes->get('/proveedor/eliminar/(:num)','Proveedor::eliminar/$1');
+$routes->get('/proveedor/editar/(:num)','Proveedor::editar/$1');
+$routes->post('/proveedor/actualizar','Proveedor::actualizar');
+
+
+
+
+
+
 
 $routes->get('/vehiculos', 'Vehiculo::index');
 
@@ -40,3 +51,15 @@ $routes->get('/vehiculos/listar', 'Vehiculo::getVehiculos');
 $routes->post('/vehiculos/registrar','Vehiculo::registrarVehiculo');
 
 $routes->get('/marcas/listar', 'Marca::getMarcas');
+
+
+
+
+// Vista principal
+$routes->get('/proveedoresSin', 'ProveedoresSin::index');
+
+// Para AJAX
+$routes->get('/proveedoresSin/listar', 'ProveedoresSin::getProveedoresSin');
+$routes->post('/proveedoresSin/registrar', 'ProveedoresSin::registrarProveedorSin');
+$routes->post('/proveedoresSin/actualizar', 'ProveedoresSin::actualizar');
+$routes->post('/proveedoresSin/eliminar', 'ProveedoresSin::eliminar');
